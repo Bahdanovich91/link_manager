@@ -45,6 +45,9 @@
         <p>
             Clicks: {{ $link->clicks_count }}
         </p>
+        <a href="{{ route('links.show', $link) }}">
+            View stats
+        </a>
     </div>
 
     <hr>
