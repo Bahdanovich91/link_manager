@@ -48,6 +48,15 @@
         <a href="{{ route('links.show', $link) }}">
             View stats
         </a>
+
+        <form method="POST" action="{{ route('links.destroy', $link) }}">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit" onclick="return confirm('Delete link?')">
+                Delete
+            </button>
+        </form>
     </div>
 
     <hr>

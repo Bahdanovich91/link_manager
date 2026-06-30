@@ -39,4 +39,15 @@ class LinkController extends Controller
             ->route('links.index')
             ->with('success', 'Link created successfully');
     }
+
+    public function destroy(Request $request, Link $link)
+    {
+        abort_if($link->user_id !== $request->user()->id, 403);
+
+        $link->delete();
+
+        return redirect()
+            ->route('links.index')
+            ->with('success', 'Link deleted successfully');
+    }
 }
