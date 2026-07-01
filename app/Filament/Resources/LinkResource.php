@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\LinkResource\Pages;
 use App\Filament\Resources\LinkResource\RelationManagers;
+use App\Filament\Resources\LinkResource\RelationManagers\VisitsRelationManager;
 use App\Models\Link;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -65,7 +66,7 @@ class LinkResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            VisitsRelationManager::class,
         ];
     }
 

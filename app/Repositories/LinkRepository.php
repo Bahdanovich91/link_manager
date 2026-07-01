@@ -44,4 +44,11 @@ final class LinkRepository
     {
         $link->delete();
     }
+
+    public function createVisit(Link $link, string $ip): void
+    {
+        $link->visits()->create([
+            'ip_address' => $ip,
+        ]);
+    }
 }
