@@ -2,9 +2,6 @@
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\LinkController;
-use App\Http\Controllers\LinkStatsController;
 use App\Http\Controllers\RedirectController;
 
 Route::get('/', function () {
