@@ -18,8 +18,10 @@ final readonly class VisitService
     public function handle(Link $link, Request $request): void
     {
         $this->repository->incrementClicks($link);
-        $link->visits()->create([
-            'ip_address' => $request->ip(),
-        ]);
+
+        $this->repository->createVisit(
+            $link,
+            $request->ip()
+        );
     }
 }
