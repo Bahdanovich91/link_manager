@@ -17,9 +17,9 @@ final class RedirectController
     ) {
     }
 
-    public function handle(Request $request, string $short_code): RedirectResponse
+    public function handle(Request $request, string $shortCode): RedirectResponse
     {
-        $link = $this->repository->findByShortCode($short_code);
+        $link = $this->repository->findByShortCode($shortCode);
         if (!$link) {
             abort(404);
         }
