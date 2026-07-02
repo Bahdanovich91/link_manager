@@ -8,6 +8,7 @@ use App\Models\Link;
 use App\Models\User;
 use App\Repositories\LinkRepository;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 final readonly class LinkService
 {
@@ -36,5 +37,15 @@ final readonly class LinkService
 
             throw $exception;
         }
+    }
+
+    public function findByShortCodeOrFail(string $shortCode): Link
+    {
+        $link = $this->repository->findByShortCode($shortCode);
+        if (!$link) {
+            throw new ModelNotFoundException();
+        }
+
+        return $link;
     }
 }

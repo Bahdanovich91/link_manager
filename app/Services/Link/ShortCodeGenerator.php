@@ -19,7 +19,6 @@ final readonly class ShortCodeGenerator
     public function generate(): string
     {
         do {
-            //TODO подумать, мб что то другое и перенести класс
             $shortCode = Str::random(self::LENGTH);
         } while ($this->repository->existsByShortCode($shortCode));
 
